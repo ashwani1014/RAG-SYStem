@@ -1,0 +1,57 @@
+# RAG-SYStem
+
+A Retrieval-Augmented Generation (RAG) backend service built with FastAPI.
+
+## Tech Stack
+
+- **Framework:** FastAPI
+- **ASGI Server:** Uvicorn
+- **Configuration & Validation:** Pydantic, Pydantic Settings, python-dotenv
+
+## Project Structure
+
+```text
+Rag-System/
+├── app/
+│   ├── api/
+│   │   └── v1/
+│   │       ├── endpoints.py    # v1 API route handlers
+│   │       └── router.py       # v1 API router
+│   ├── core/
+│   │   ├── config.py           # Application settings
+│   │   └── logging.py          # Logging configuration
+│   └── main.py                 # FastAPI application entrypoint
+├── tests/                      # Test suite
+├── .env                        # Environment variables (not tracked)
+├── .gitignore                  # Git ignore rules
+├── requirements.txt            # Python dependencies
+└── README.MD                   # Project documentation
+```
+
+## Setup & Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/ashwani1014/RAG-SYStem.git
+   cd RAG-SYStem
+   ```
+
+2. **Create and activate a virtual environment**
+   ```bash
+   python -m venv .venv
+   # Windows
+   .venv\Scripts\activate
+   # Linux/macOS
+   source .venv/bin/activate
+   ```
+
+3. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+## Running the Application
+
+```bash
+uvicorn app.main:app --reload
+```
