@@ -55,3 +55,8 @@ Rag-System/
 ```bash
 uvicorn app.main:app --reload
 ```
+
+## API Endpoints
+
+- `GET /health` — Returns service health status
+- `GET /info` — Returns basic service metadata
