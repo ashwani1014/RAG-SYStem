@@ -60,3 +60,4 @@ uvicorn app.main:app --reload
 
 - `GET /health` — Returns service health status
 - `GET /info` — Returns basic service metadata
+- `GET /ready` — Returns service readiness status
