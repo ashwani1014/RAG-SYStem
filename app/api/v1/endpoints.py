@@ -20,3 +20,12 @@ async def service_info():
         "name": "RAG-SYStem",
         "version": "0.1.0",
     }
+
+
+@router.get("/ready")
+async def readiness_check():
+    """Return service readiness status."""
+    return {
+        "ready": True,
+        "service": "rag-system",
+    }
