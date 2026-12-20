@@ -58,6 +58,6 @@ uvicorn app.main:app --reload
 
 ## API Endpoints
 
-- `GET /health` — Returns service health status
-- `GET /info` — Returns basic service metadata
-- `GET /ready` — Returns service readiness status
+- `GET /api/v1/health` — Returns service health status
+- `GET /api/v1/info` — Returns basic service metadata
+- `GET /api/v1/ready` — Returns service readiness status
