@@ -1,0 +1,33 @@
+from fastapi.testclient import TestClient
+
+from app.main import app
+
+client = TestClient(app)
+
+
+def test_root():
+    response = client.get("/")
+    assert response.status_code == 200
+    data = response.json()
+    assert "message" in data
+    assert data["docs"] == "/docs"
+
+
+def test_health_check():
+    response = client.get("/api/v1/health")
+    assert response.status_code == 200
+    assert response.json() == {"status": "healthy", "service": "rag-system"}
+
+
+def test_service_info():
+    response = client.get("/api/v1/info")
+    assert response.status_code == 200
+    data = response.json()
+    assert data["name"] == "RAG-SYStem"
+    assert data["version"] == "0.1.0"
+
+
+def test_readiness_check():
+    response = client.get("/api/v1/ready")
+    assert response.status_code == 200
+    assert response.json() == {"ready": True, "service": "rag-system"}
