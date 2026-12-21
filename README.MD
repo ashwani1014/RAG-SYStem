@@ -58,6 +58,13 @@ uvicorn app.main:app --reload
 
 ## API Endpoints
 
+- `GET /` — Root welcome endpoint
 - `GET /api/v1/health` — Returns service health status
 - `GET /api/v1/info` — Returns basic service metadata
 - `GET /api/v1/ready` — Returns service readiness status
+
+## Running Tests
+
+```bash
+pytest
+```
