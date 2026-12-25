@@ -31,3 +31,12 @@ def test_readiness_check():
     response = client.get("/api/v1/ready")
     assert response.status_code == 200
     assert response.json() == {"ready": True, "service": "rag-system"}
+
+
+def test_rag_query():
+    response = client.post("/api/v1/query", json={"query": "What is RAG?", "top_k": 3})
+    assert response.status_code == 200
+    data = response.json()
+    assert data["query"] == "What is RAG?"
+    assert "answer" in data
+    assert isinstance(data["sources"], list)
