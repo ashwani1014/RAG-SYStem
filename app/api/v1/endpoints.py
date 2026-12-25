@@ -1,9 +1,12 @@
 from fastapi import APIRouter
 
 from app.core.config import get_settings
+from app.schemas.rag import QueryRequest, QueryResponse
 from app.schemas.system import HealthResponse, InfoResponse, ReadyResponse
+from app.services.rag_service import RAGService
 
 router = APIRouter()
+rag_service = RAGService()
 
 
 @router.get("/health", response_model=HealthResponse)
@@ -23,3 +26,9 @@ async def service_info() -> InfoResponse:
 async def readiness_check() -> ReadyResponse:
     """Return service readiness status."""
     return ReadyResponse(ready=True, service="rag-system")
+
+
+@router.post("/query", response_model=QueryResponse)
+async def query_rag(payload: QueryRequest) -> QueryResponse:
+    """Handle a RAG query request."""
+    return await rag_service.answer_query(query=payload.query, top_k=payload.top_k)
