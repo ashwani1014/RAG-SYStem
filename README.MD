@@ -62,6 +62,7 @@ uvicorn app.main:app --reload
 - `GET /api/v1/health` — Returns service health status
 - `GET /api/v1/info` — Returns basic service metadata
 - `GET /api/v1/ready` — Returns service readiness status
+- `POST /api/v1/query` — Submit a RAG query and receive an answer with sources
 
 ## Running Tests
 
