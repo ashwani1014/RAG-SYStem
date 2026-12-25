@@ -1,0 +1,24 @@
+from pydantic import BaseModel, Field
+
+
+class QueryRequest(BaseModel):
+    """Request schema for RAG query endpoint."""
+
+    query: str = Field(..., min_length=1, description="User question or search query")
+    top_k: int = Field(default=3, ge=1, le=20, description="Number of context chunks to retrieve")
+
+
+class SourceDocument(BaseModel):
+    """Metadata for a retrieved source document."""
+
+    id: str
+    score: float
+    snippet: str
+
+
+class QueryResponse(BaseModel):
+    """Response schema for RAG query endpoint."""
+
+    query: str
+    answer: str
+    sources: list[SourceDocument] = []
