@@ -22,3 +22,17 @@ class QueryResponse(BaseModel):
     query: str
     answer: str
     sources: list[SourceDocument] = []
+
+
+class IngestRequest(BaseModel):
+    """Request schema for ingesting a document."""
+
+    title: str = Field(..., min_length=1, description="Document title")
+    content: str = Field(..., min_length=1, description="Document text content")
+
+
+class IngestResponse(BaseModel):
+    """Response schema for document ingestion."""
+
+    document_id: str
+    status: str
