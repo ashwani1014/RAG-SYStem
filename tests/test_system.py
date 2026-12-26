@@ -40,3 +40,14 @@ def test_rag_query():
     assert data["query"] == "What is RAG?"
     assert "answer" in data
     assert isinstance(data["sources"], list)
+
+
+def test_ingest_document():
+    response = client.post(
+        "/api/v1/ingest",
+        json={"title": "Intro", "content": "RAG combines retrieval with generation."},
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert data["status"] == "indexed"
+    assert "document_id" in data
