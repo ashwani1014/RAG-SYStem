@@ -1,7 +1,7 @@
 from fastapi import APIRouter
 
 from app.core.config import get_settings
-from app.schemas.rag import QueryRequest, QueryResponse
+from app.schemas.rag import IngestRequest, IngestResponse, QueryRequest, QueryResponse
 from app.schemas.system import HealthResponse, InfoResponse, ReadyResponse
 from app.services.rag_service import RAGService
 
@@ -32,3 +32,9 @@ async def readiness_check() -> ReadyResponse:
 async def query_rag(payload: QueryRequest) -> QueryResponse:
     """Handle a RAG query request."""
     return await rag_service.answer_query(query=payload.query, top_k=payload.top_k)
+
+
+@router.post("/ingest", response_model=IngestResponse)
+async def ingest_document(payload: IngestRequest) -> IngestResponse:
+    """Ingest a document into the RAG index."""
+    return await rag_service.ingest_document(title=payload.title, content=payload.content)
