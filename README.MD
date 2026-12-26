@@ -63,6 +63,7 @@ uvicorn app.main:app --reload
 - `GET /api/v1/info` — Returns basic service metadata
 - `GET /api/v1/ready` — Returns service readiness status
 - `POST /api/v1/query` — Submit a RAG query and receive an answer with sources
+- `POST /api/v1/ingest` — Ingest a document into the RAG index
 
 ## Running Tests
 
