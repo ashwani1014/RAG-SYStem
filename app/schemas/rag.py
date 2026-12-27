@@ -12,6 +12,7 @@ class SourceDocument(BaseModel):
     """Metadata for a retrieved source document."""
 
     id: str
+    title: str
     score: float
     snippet: str
 
@@ -36,3 +37,4 @@ class IngestResponse(BaseModel):
 
     document_id: str
     status: str
+    chunks_indexed: int
