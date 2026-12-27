@@ -38,3 +38,9 @@ async def query_rag(payload: QueryRequest) -> QueryResponse:
 async def ingest_document(payload: IngestRequest) -> IngestResponse:
     """Ingest a document into the RAG index."""
     return await rag_service.ingest_document(title=payload.title, content=payload.content)
+
+
+@router.get("/stats")
+async def index_stats() -> dict[str, int]:
+    """Return indexed document and chunk counts."""
+    return rag_service.get_stats()
