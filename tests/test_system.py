@@ -50,4 +50,25 @@ def test_ingest_document():
     assert response.status_code == 200
     data = response.json()
     assert data["status"] == "indexed"
+    assert data["chunks_indexed"] >= 1
     assert "document_id" in data
+
+
+def test_rag_query_retrieves_ingested_context():
+    client.post(
+        "/api/v1/ingest",
+        json={"title": "FastAPI Guide", "content": "FastAPI is a modern web framework for Python APIs."},
+    )
+    response = client.post("/api/v1/query", json={"query": "What is FastAPI?", "top_k": 2})
+    assert response.status_code == 200
+    data = response.json()
+    assert len(data["sources"]) >= 1
+    assert data["sources"][0]["score"] > 0
+
+
+def test_index_stats():
+    response = client.get("/api/v1/stats")
+    assert response.status_code == 200
+    data = response.json()
+    assert "documents" in data
+    assert "chunks" in data
