@@ -1,6 +1,13 @@
+import re
 from uuid import uuid4
 
-from app.schemas.rag import IngestResponse, QueryResponse
+from app.schemas.rag import IngestResponse, QueryResponse, SourceDocument
+from app.utils.text_splitter import chunk_text
+
+
+def _tokenize(text: str) -> set[str]:
+    """Extract lowercase alphanumeric tokens for simple lexical matching."""
+    return set(re.findall(r"[a-z0-9]+", text.lower()))
 
 
 class RAGService:
@@ -8,17 +15,62 @@ class RAGService:
 
     def __init__(self) -> None:
         self._documents: list[dict[str, str]] = []
+        self._chunks: list[dict[str, str]] = []
 
     async def ingest_document(self, title: str, content: str) -> IngestResponse:
-        """Store a document in the in-memory index."""
+        """Chunk and store a document in the in-memory index."""
         doc_id = str(uuid4())
         self._documents.append({"id": doc_id, "title": title, "content": content})
-        return IngestResponse(document_id=doc_id, status="indexed")
+
+        chunks = chunk_text(content)
+        for chunk in chunks:
+            self._chunks.append({"doc_id": doc_id, "title": title, "text": chunk})
+
+        return IngestResponse(
+            document_id=doc_id,
+            status="indexed",
+            chunks_indexed=len(chunks),
+        )
 
     async def answer_query(self, query: str, top_k: int = 3) -> QueryResponse:
-        """Process a user query and return a structured response."""
-        return QueryResponse(
-            query=query,
-            answer="RAG pipeline is initialized. Connect a vector store and LLM to generate answers.",
-            sources=[],
-        )
+        """Retrieve top-k matching chunks and synthesize a grounded response."""
+        query_tokens = _tokenize(query)
+        scored: list[tuple[float, dict[str, str]]] = []
+
+        if query_tokens:
+            for chunk in self._chunks:
+                chunk_tokens = _tokenize(chunk["text"])
+                if not chunk_tokens:
+                    continue
+                overlap = len(query_tokens & chunk_tokens)
+                if overlap > 0:
+                    score = round(overlap / len(query_tokens), 4)
+                    scored.append((score, chunk))
+
+        scored.sort(key=lambda item: item[0], reverse=True)
+        top_matches = scored[:top_k]
+
+        sources = [
+            SourceDocument(
+                id=chunk["doc_id"],
+                title=chunk["title"],
+                score=score,
+                snippet=chunk["text"][:200],
+            )
+            for score, chunk in top_matches
+        ]
+
+        if not sources:
+            answer = "No relevant context found in the index for your query."
+        else:
+            combined = " ".join(src.snippet for src in sources)
+            answer = f"Based on indexed documents: {combined}"
+
+        return QueryResponse(query=query, answer=answer, sources=sources)
+
+    def get_stats(self) -> dict[str, int]:
+        """Return counts of indexed documents and chunks."""
+        return {
+            "documents": len(self._documents),
+            "chunks": len(self._chunks),
+        }
