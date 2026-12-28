@@ -1,7 +1,13 @@
 import re
 from uuid import uuid4
 
-from app.schemas.rag import IngestResponse, QueryResponse, SourceDocument
+from app.schemas.rag import (
+    DocumentSummary,
+    IngestResponse,
+    QueryResponse,
+    SourceDocument,
+    StatsResponse,
+)
 from app.utils.text_splitter import chunk_text
 
 
@@ -68,9 +74,25 @@ class RAGService:
 
         return QueryResponse(query=query, answer=answer, sources=sources)
 
-    def get_stats(self) -> dict[str, int]:
+    def get_stats(self) -> StatsResponse:
         """Return counts of indexed documents and chunks."""
-        return {
-            "documents": len(self._documents),
-            "chunks": len(self._chunks),
-        }
+        return StatsResponse(
+            documents=len(self._documents),
+            chunks=len(self._chunks),
+        )
+
+    def list_documents(self) -> list[DocumentSummary]:
+        """Return summaries of all indexed documents."""
+        return [
+            DocumentSummary(id=doc["id"], title=doc["title"])
+            for doc in self._documents
+        ]
+
+    def delete_document(self, document_id: str) -> bool:
+        """Delete a document and its chunks by ID. Returns True if found."""
+        before = len(self._documents)
+        self._documents = [doc for doc in self._documents if doc["id"] != document_id]
+        if len(self._documents) == before:
+            return False
+        self._chunks = [c for c in self._chunks if c["doc_id"] != document_id]
+        return True
