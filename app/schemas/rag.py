@@ -38,3 +38,17 @@ class IngestResponse(BaseModel):
     document_id: str
     status: str
     chunks_indexed: int
+
+
+class DocumentSummary(BaseModel):
+    """Summary metadata for an indexed document."""
+
+    id: str
+    title: str
+
+
+class StatsResponse(BaseModel):
+    """Response schema for index statistics."""
+
+    documents: int
+    chunks: int
