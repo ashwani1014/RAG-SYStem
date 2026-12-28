@@ -1,7 +1,14 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException, status
 
 from app.core.config import get_settings
-from app.schemas.rag import IngestRequest, IngestResponse, QueryRequest, QueryResponse
+from app.schemas.rag import (
+    DocumentSummary,
+    IngestRequest,
+    IngestResponse,
+    QueryRequest,
+    QueryResponse,
+    StatsResponse,
+)
 from app.schemas.system import HealthResponse, InfoResponse, ReadyResponse
 from app.services.rag_service import RAGService
 
@@ -40,7 +47,24 @@ async def ingest_document(payload: IngestRequest) -> IngestResponse:
     return await rag_service.ingest_document(title=payload.title, content=payload.content)
 
 
-@router.get("/stats")
-async def index_stats() -> dict[str, int]:
+@router.get("/stats", response_model=StatsResponse)
+async def index_stats() -> StatsResponse:
     """Return indexed document and chunk counts."""
     return rag_service.get_stats()
+
+
+@router.get("/documents", response_model=list[DocumentSummary])
+async def list_documents() -> list[DocumentSummary]:
+    """List all indexed documents."""
+    return rag_service.list_documents()
+
+
+@router.delete("/documents/{document_id}")
+async def delete_document(document_id: str) -> dict[str, bool]:
+    """Delete an indexed document by ID."""
+    if not rag_service.delete_document(document_id):
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Document '{document_id}' not found",
+        )
+    return {"deleted": True}
