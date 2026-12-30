@@ -52,3 +52,16 @@ class StatsResponse(BaseModel):
 
     documents: int
     chunks: int
+
+
+class DeleteResponse(BaseModel):
+    """Response schema for deleting a single document."""
+
+    deleted: bool
+    document_id: str
+
+
+class ClearIndexResponse(BaseModel):
+    """Response schema for clearing the entire index."""
+
+    cleared_documents: int
