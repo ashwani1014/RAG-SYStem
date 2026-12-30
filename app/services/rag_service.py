@@ -1,6 +1,7 @@
 import re
 from uuid import uuid4
 
+from app.core.config import get_settings
 from app.schemas.rag import (
     DocumentSummary,
     IngestResponse,
@@ -25,10 +26,15 @@ class RAGService:
 
     async def ingest_document(self, title: str, content: str) -> IngestResponse:
         """Chunk and store a document in the in-memory index."""
+        settings = get_settings()
         doc_id = str(uuid4())
         self._documents.append({"id": doc_id, "title": title, "content": content})
 
-        chunks = chunk_text(content)
+        chunks = chunk_text(
+            content,
+            chunk_size=settings.CHUNK_SIZE,
+            overlap=settings.CHUNK_OVERLAP,
+        )
         for chunk in chunks:
             self._chunks.append({"doc_id": doc_id, "title": title, "text": chunk})
 
@@ -96,3 +102,10 @@ class RAGService:
             return False
         self._chunks = [c for c in self._chunks if c["doc_id"] != document_id]
         return True
+
+    def clear_index(self) -> int:
+        """Remove all documents and chunks from the index. Returns cleared document count."""
+        count = len(self._documents)
+        self._documents.clear()
+        self._chunks.clear()
+        return count
