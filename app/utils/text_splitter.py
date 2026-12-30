@@ -1,6 +1,11 @@
+def normalize_whitespace(text: str) -> str:
+    """Collapse consecutive whitespace characters into single spaces."""
+    return " ".join(text.split())
+
+
 def chunk_text(text: str, chunk_size: int = 500, overlap: int = 50) -> list[str]:
     """Split text into overlapping character chunks for retrieval."""
-    cleaned = " ".join(text.split())
+    cleaned = normalize_whitespace(text)
     if not cleaned:
         return []
     if chunk_size <= 0:
