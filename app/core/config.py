@@ -15,6 +15,8 @@ class Settings(BaseSettings):
     LOG_LEVEL: str = "INFO"
     CHUNK_SIZE: int = 500
     CHUNK_OVERLAP: int = 50
+    DEFAULT_TOP_K: int = 3
+    MAX_TOP_K: int = 20
 
     model_config = SettingsConfigDict(
         env_file=".env",
