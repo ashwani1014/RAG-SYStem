@@ -2,6 +2,8 @@ from fastapi import APIRouter, HTTPException, status
 
 from app.core.config import get_settings
 from app.schemas.rag import (
+    ClearIndexResponse,
+    DeleteResponse,
     DocumentSummary,
     IngestRequest,
     IngestResponse,
@@ -59,12 +61,19 @@ async def list_documents() -> list[DocumentSummary]:
     return rag_service.list_documents()
 
 
-@router.delete("/documents/{document_id}")
-async def delete_document(document_id: str) -> dict[str, bool]:
+@router.delete("/documents/{document_id}", response_model=DeleteResponse)
+async def delete_document(document_id: str) -> DeleteResponse:
     """Delete an indexed document by ID."""
     if not rag_service.delete_document(document_id):
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=f"Document '{document_id}' not found",
         )
-    return {"deleted": True}
+    return DeleteResponse(deleted=True, document_id=document_id)
+
+
+@router.delete("/documents", response_model=ClearIndexResponse)
+async def clear_documents() -> ClearIndexResponse:
+    """Clear all indexed documents and chunks."""
+    cleared = rag_service.clear_index()
+    return ClearIndexResponse(cleared_documents=cleared)
