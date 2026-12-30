@@ -23,3 +23,17 @@ def test_list_and_delete_document():
 
     missing_res = client.delete(f"/api/v1/documents/{doc_id}")
     assert missing_res.status_code == 404
+
+
+def test_clear_index():
+    client.post(
+        "/api/v1/ingest",
+        json={"title": "Doc A", "content": "Content A for clear index test."},
+    )
+    clear_res = client.delete("/api/v1/documents")
+    assert clear_res.status_code == 200
+    assert clear_res.json()["cleared_documents"] >= 1
+
+    stats_res = client.get("/api/v1/stats")
+    assert stats_res.status_code == 200
+    assert stats_res.json() == {"documents": 0, "chunks": 0}
