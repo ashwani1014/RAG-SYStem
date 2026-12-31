@@ -13,6 +13,7 @@ class Settings(BaseSettings):
     ENVIRONMENT: str = "development"
     API_V1_PREFIX: str = "/api/v1"
     LOG_LEVEL: str = "INFO"
+    ALLOWED_ORIGINS: list[str] = ["*"]
     CHUNK_SIZE: int = 500
     CHUNK_OVERLAP: int = 50
     DEFAULT_TOP_K: int = 3

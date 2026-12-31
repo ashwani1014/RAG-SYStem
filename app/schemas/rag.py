@@ -45,6 +45,7 @@ class DocumentSummary(BaseModel):
 
     id: str
     title: str
+    chunk_count: int = 0
 
 
 class StatsResponse(BaseModel):
