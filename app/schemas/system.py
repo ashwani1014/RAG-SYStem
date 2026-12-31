@@ -13,6 +13,7 @@ class InfoResponse(BaseModel):
 
     name: str
     version: str
+    environment: str
 
 
 class ReadyResponse(BaseModel):

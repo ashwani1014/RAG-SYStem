@@ -89,8 +89,17 @@ class RAGService:
 
     def list_documents(self) -> list[DocumentSummary]:
         """Return summaries of all indexed documents."""
+        chunk_counts: dict[str, int] = {}
+        for chunk in self._chunks:
+            doc_id = chunk["doc_id"]
+            chunk_counts[doc_id] = chunk_counts.get(doc_id, 0) + 1
+
         return [
-            DocumentSummary(id=doc["id"], title=doc["title"])
+            DocumentSummary(
+                id=doc["id"],
+                title=doc["title"],
+                chunk_count=chunk_counts.get(doc["id"], 0),
+            )
             for doc in self._documents
         ]
 
