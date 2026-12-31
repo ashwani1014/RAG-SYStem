@@ -28,7 +28,11 @@ async def health_check() -> HealthResponse:
 async def service_info() -> InfoResponse:
     """Return basic service metadata."""
     settings = get_settings()
-    return InfoResponse(name=settings.APP_NAME, version=settings.APP_VERSION)
+    return InfoResponse(
+        name=settings.APP_NAME,
+        version=settings.APP_VERSION,
+        environment=settings.ENVIRONMENT,
+    )
 
 
 @router.get("/ready", response_model=ReadyResponse)
