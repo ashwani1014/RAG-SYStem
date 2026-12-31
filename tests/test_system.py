@@ -15,7 +15,7 @@ def test_list_and_delete_document():
 
     list_res = client.get("/api/v1/documents")
     assert list_res.status_code == 200
-    assert any(doc["id"] == doc_id for doc in list_res.json())
+    assert any(doc["id"] == doc_id and doc["chunk_count"] >= 1 for doc in list_res.json())
 
     del_res = client.delete(f"/api/v1/documents/{doc_id}")
     assert del_res.status_code == 200
