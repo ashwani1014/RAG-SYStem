@@ -20,3 +20,8 @@ def chunk_text(text: str, chunk_size: int = 500, overlap: int = 50) -> list[str]
         chunks.append(cleaned[start : start + chunk_size])
         start += step
     return chunks
+
+
+def chunk_count(text: str, chunk_size: int = 500, overlap: int = 50) -> int:
+    """Return the number of chunks produced for the given text."""
+    return len(chunk_text(text, chunk_size=chunk_size, overlap=overlap))

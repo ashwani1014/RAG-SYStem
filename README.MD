@@ -74,3 +74,11 @@ uvicorn app.main:app --reload
 ```bash
 pytest
 ```
+
+## Environment Variables
+
+- `APP_NAME` — Application name (default: `RAG-SYStem`)
+- `ENVIRONMENT` — Runtime environment (default: `development`)
+- `LOG_LEVEL` — Logging level (default: `INFO`)
+- `CHUNK_SIZE` — Document chunk size in characters (default: `500`)
+- `CHUNK_OVERLAP` — Overlap between consecutive chunks (default: `50`)
