@@ -44,8 +44,10 @@ class RAGService:
             chunks_indexed=len(chunks),
         )
 
-    async def answer_query(self, query: str, top_k: int = 3) -> QueryResponse:
-        """Retrieve top-k matching chunks and synthesize a grounded response."""
+    async def answer_query(
+        self, query: str, top_k: int = 3, min_score: float = 0.0
+    ) -> QueryResponse:
+        """Retrieve top-k matching chunks above min_score and synthesize a grounded response."""
         query_tokens = _tokenize(query)
         scored: list[tuple[float, dict[str, str]]] = []
 
@@ -57,7 +59,8 @@ class RAGService:
                 overlap = len(query_tokens & chunk_tokens)
                 if overlap > 0:
                     score = round(overlap / len(query_tokens), 4)
-                    scored.append((score, chunk))
+                    if score >= min_score:
+                        scored.append((score, chunk))
 
         scored.sort(key=lambda item: item[0], reverse=True)
         top_matches = scored[:top_k]
