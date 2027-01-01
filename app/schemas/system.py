@@ -1,11 +1,11 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class HealthResponse(BaseModel):
     """Response schema for the health check endpoint."""
 
-    status: str
-    service: str
+    status: str = Field(..., description="Current service health status")
+    service: str = Field(..., description="Service identifier")
 
 
 class InfoResponse(BaseModel):
