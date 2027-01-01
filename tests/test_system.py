@@ -37,3 +37,16 @@ def test_clear_index():
     stats_res = client.get("/api/v1/stats")
     assert stats_res.status_code == 200
     assert stats_res.json() == {"documents": 0, "chunks": 0}
+
+
+def test_query_min_score_filtering():
+    client.post(
+        "/api/v1/ingest",
+        json={"title": "Python", "content": "Python is a high-level programming language."},
+    )
+    res = client.post(
+        "/api/v1/query",
+        json={"query": "unrelated quantum physics topic", "top_k": 3, "min_score": 0.9},
+    )
+    assert res.status_code == 200
+    assert res.json()["sources"] == []
