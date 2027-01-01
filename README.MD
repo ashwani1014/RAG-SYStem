@@ -82,3 +82,5 @@ pytest
 - `LOG_LEVEL` — Logging level (default: `INFO`)
 - `CHUNK_SIZE` — Document chunk size in characters (default: `500`)
 - `CHUNK_OVERLAP` — Overlap between consecutive chunks (default: `50`)
+- `MIN_SCORE_THRESHOLD` — Minimum relevance score for retrieved chunks (default: `0.0`)
+- `ALLOWED_ORIGINS` — CORS allowed origins list (default: `["*"]`)
