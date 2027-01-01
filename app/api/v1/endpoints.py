@@ -44,7 +44,11 @@ async def readiness_check() -> ReadyResponse:
 @router.post("/query", response_model=QueryResponse)
 async def query_rag(payload: QueryRequest) -> QueryResponse:
     """Handle a RAG query request."""
-    return await rag_service.answer_query(query=payload.query, top_k=payload.top_k)
+    return await rag_service.answer_query(
+        query=payload.query,
+        top_k=payload.top_k,
+        min_score=payload.min_score,
+    )
 
 
 @router.post("/ingest", response_model=IngestResponse)
