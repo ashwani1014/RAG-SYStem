@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     CHUNK_OVERLAP: int = 50
     DEFAULT_TOP_K: int = 3
     MAX_TOP_K: int = 20
+    MIN_SCORE_THRESHOLD: float = 0.0
 
     model_config = SettingsConfigDict(
         env_file=".env",
