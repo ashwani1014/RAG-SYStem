@@ -6,6 +6,7 @@ class QueryRequest(BaseModel):
 
     query: str = Field(..., min_length=1, description="User question or search query")
     top_k: int = Field(default=3, ge=1, le=20, description="Number of context chunks to retrieve")
+    min_score: float = Field(default=0.0, ge=0.0, le=1.0, description="Minimum relevance score threshold")
 
 
 class SourceDocument(BaseModel):
