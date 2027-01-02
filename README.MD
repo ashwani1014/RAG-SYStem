@@ -65,6 +65,7 @@ uvicorn app.main:app --reload
 - `POST /api/v1/query` — Submit a RAG query and receive an answer with sources
 - `POST /api/v1/ingest` — Ingest and chunk a document into the RAG index
 - `GET /api/v1/documents` — List all indexed documents
+- `GET /api/v1/documents/{document_id}` — Retrieve a single indexed document by ID
 - `DELETE /api/v1/documents/{document_id}` — Remove a document and its chunks from the index
 - `DELETE /api/v1/documents` — Clear all indexed documents and chunks
 - `GET /api/v1/stats` — Returns indexed document and chunk counts
