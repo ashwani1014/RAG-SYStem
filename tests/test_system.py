@@ -50,3 +50,21 @@ def test_query_min_score_filtering():
     )
     assert res.status_code == 200
     assert res.json()["sources"] == []
+
+
+def test_get_document_by_id():
+    ingest_res = client.post(
+        "/api/v1/ingest",
+        json={"title": "Detail Doc", "content": "Detailed document content."},
+    )
+    doc_id = ingest_res.json()["document_id"]
+
+    get_res = client.get(f"/api/v1/documents/{doc_id}")
+    assert get_res.status_code == 200
+    data = get_res.json()
+    assert data["id"] == doc_id
+    assert data["title"] == "Detail Doc"
+    assert data["content"] == "Detailed document content."
+
+    missing_res = client.get("/api/v1/documents/non-existent-id")
+    assert missing_res.status_code == 404
