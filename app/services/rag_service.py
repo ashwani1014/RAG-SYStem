@@ -3,6 +3,7 @@ from uuid import uuid4
 
 from app.core.config import get_settings
 from app.schemas.rag import (
+    DocumentDetail,
     DocumentSummary,
     IngestResponse,
     QueryResponse,
@@ -105,6 +106,19 @@ class RAGService:
             )
             for doc in self._documents
         ]
+
+    def get_document(self, document_id: str) -> DocumentDetail | None:
+        """Retrieve a single indexed document by ID, or None if not found."""
+        for doc in self._documents:
+            if doc["id"] == document_id:
+                count = sum(1 for c in self._chunks if c["doc_id"] == document_id)
+                return DocumentDetail(
+                    id=doc["id"],
+                    title=doc["title"],
+                    chunk_count=count,
+                    content=doc["content"],
+                )
+        return None
 
     def delete_document(self, document_id: str) -> bool:
         """Delete a document and its chunks by ID. Returns True if found."""
