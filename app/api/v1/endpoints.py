@@ -4,6 +4,7 @@ from app.core.config import get_settings
 from app.schemas.rag import (
     ClearIndexResponse,
     DeleteResponse,
+    DocumentDetail,
     DocumentSummary,
     IngestRequest,
     IngestResponse,
@@ -67,6 +68,18 @@ async def index_stats() -> StatsResponse:
 async def list_documents() -> list[DocumentSummary]:
     """List all indexed documents."""
     return rag_service.list_documents()
+
+
+@router.get("/documents/{document_id}", response_model=DocumentDetail)
+async def get_document(document_id: str) -> DocumentDetail:
+    """Retrieve a single indexed document by ID."""
+    doc = rag_service.get_document(document_id)
+    if doc is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Document '{document_id}' not found",
+        )
+    return doc
 
 
 @router.delete("/documents/{document_id}", response_model=DeleteResponse)
