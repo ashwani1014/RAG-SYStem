@@ -49,6 +49,12 @@ class DocumentSummary(BaseModel):
     chunk_count: int = 0
 
 
+class DocumentDetail(DocumentSummary):
+    """Detailed view of an indexed document including its content."""
+
+    content: str
+
+
 class StatsResponse(BaseModel):
     """Response schema for index statistics."""
 
